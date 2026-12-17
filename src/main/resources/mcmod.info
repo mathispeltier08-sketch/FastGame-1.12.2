@@ -1,0 +1,16 @@
+[
+  {
+    "modid": "fastgame",
+    "name": "FastGame",
+    "description": "Casse rapidement les arbres et les filons de minerais.",
+    "version": "${version}",
+    "mcversion": "${mcversion}",
+    "url": "",
+    "updateUrl": "",
+    "authorList": ["FastGame"],
+    "credits": "",
+    "logoFile": "",
+    "screenshots": [],
+    "dependencies": []
+  }
+]
