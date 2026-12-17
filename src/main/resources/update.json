@@ -1,0 +1,10 @@
+{
+  "homepage": "https://github.com/mathispeltier08-sketch/FastGame-1.12.2/releases",
+  "promos": {
+    "1.12.2-latest": "1.0.1",
+    "1.12.2-recommended": "1.0.1"
+  },
+  "1.12.2": {
+    "1.0.1": "Ajout de la vérification des mises à jour Forge pour les clients et les serveurs."
+  }
+}

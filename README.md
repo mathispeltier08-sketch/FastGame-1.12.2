@@ -12,6 +12,14 @@ apparaissent sur les autres blocs pendant le minage.
 - Accroupissez-vous pour désactiver l'effet. Le bloc visé est alors cassé normalement.
 - Les groupes sont limités à 256 blocs pour éviter les récoltes accidentelles trop
   importantes. Les arbres personnalisés non dérivés de `BlockLog` ne sont pas inclus.
+- Forge vérifie les mises à jour de FastGame au lancement du client et du serveur.
+  Quand une nouvelle version est publiée, son statut est affiché par Forge et le lien
+  vers les releases permet de la télécharger. Le mod ne peut pas se remplacer à chaud :
+  redémarrez Minecraft ou le serveur après avoir installé la nouvelle version.
+
+Pour publier une version, mettez à jour les promotions `latest` et `recommended` dans
+`src/main/resources/update.json` en même temps que `version` dans `build.gradle`, puis
+publiez la release. Le manifeste est lu depuis la branche de distribution du dépôt.
 
 ## Compilation
 
