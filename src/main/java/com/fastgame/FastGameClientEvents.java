@@ -54,8 +54,7 @@ public final class FastGameClientEvents {
             SESSIONS.put(playerId, session);
         }
 
-        float relativeHardness = world.getBlockState(event.getPos())
-                .getPlayerRelativeBlockHardness(player, world, event.getPos());
+        float relativeHardness = event.getOriginalSpeed();
         session.progress = Math.min(1.0F, session.progress + Math.max(0.0F, relativeHardness));
         session.lastTick = world.getTotalWorldTime();
         int stage = Math.min(9, MathHelper.floor(session.progress * 10.0F));
