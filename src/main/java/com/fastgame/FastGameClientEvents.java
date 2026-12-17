@@ -41,7 +41,7 @@ public final class FastGameClientEvents {
             return;
         }
 
-        List<BlockPos> blocks = BlockCluster.find(world, event.getPos(), type);
+        List<BlockPos> blocks = BlockCluster.find(world, event.getPos(), type, false);
         if (blocks.size() < 2) {
             clearSession(world, playerId, previous);
             return;

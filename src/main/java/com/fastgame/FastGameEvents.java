@@ -14,6 +14,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraftforge.event.world.BlockEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.Side;
 
@@ -34,6 +35,10 @@ public final class FastGameEvents {
 
         World world = event.getWorld();
         BlockPos origin = event.getPos();
+        if (PlacedBlockData.isPlayerPlaced(world, origin)) {
+            return;
+        }
+
         BlockCluster.Type type = BlockCluster.getType(world, origin);
         if (type == null) {
             return;
@@ -42,7 +47,7 @@ public final class FastGameEvents {
             return;
         }
 
-        List<BlockPos> blocks = BlockCluster.find(world, origin, type);
+        List<BlockPos> blocks = BlockCluster.find(world, origin, type, true);
         if (blocks.size() < 2) {
             return;
         }
@@ -66,6 +71,22 @@ public final class FastGameEvents {
 
         if (saplingPos != null && vanillaTree) {
             replant(world, saplingPos, saplingMeta, event.getPlayer());
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onBlockPlaced(BlockEvent.PlaceEvent event) {
+        World world = event.getWorld();
+        if (world.isRemote || BlockCluster.getType(world, event.getPos()) == null) {
+            return;
+        }
+        PlacedBlockData.markPlayerPlaced(world, event.getPos());
+    }
+
+    @SubscribeEvent
+    public static void onBlockHarvested(BlockEvent.HarvestDropsEvent event) {
+        if (!event.getWorld().isRemote) {
+            PlacedBlockData.clear(event.getWorld(), event.getPos());
         }
     }
 

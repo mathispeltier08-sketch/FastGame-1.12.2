@@ -34,7 +34,7 @@ final class BlockCluster {
         return isOre(state) ? Type.ORE : null;
     }
 
-    static List<BlockPos> find(World world, BlockPos origin, Type type) {
+    static List<BlockPos> find(World world, BlockPos origin, Type type, boolean naturalOnly) {
         IBlockState originState = world.getBlockState(origin);
         Block originBlock = originState.getBlock();
         int originMeta = getMatchingMeta(originBlock, originState, type);
@@ -46,6 +46,9 @@ final class BlockCluster {
 
         while (!queue.isEmpty() && found.size() < MAX_BLOCKS) {
             BlockPos current = queue.removeFirst();
+            if (naturalOnly && PlacedBlockData.isPlayerPlaced(world, current)) {
+                continue;
+            }
             IBlockState state = world.getBlockState(current);
             if (!matches(state, originBlock, originMeta, type)) {
                 continue;
